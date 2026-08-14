@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+  />
+  <title>Finger Motion Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="logo">
+      Motion<span>Trace</span>
+    </div>
+    <div class="status">
+      <div id="statusDot" class="status-dot"></div>
+      <span id="statusText">Camera OFF</span>
+    </div>
+  </header>
+
+  <main class="camera-area">
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+
+    <div id="cameraMessage" class="camera-message">
+      <div class="icon">☝️</div>
+      <h2>Finger Motion Studio</h2>
+      <p>Arahkan kamera ke tanganmu lalu gerakkan jari telunjuk untuk membuat efek motion.</p>
+    </div>
+
+    <div class="camera-info">
+      <div class="badge">HAND TRACKING</div>
+      <div class="badge">60 FPS</div>
+    </div>
+
+    <div id="recordTime" class="record-time">
+      ● REC 00:00
+    </div>
+  </main>
+
+  <section class="bottom">
+    <button id="startBtn" class="main-btn">BUKA KAMERA</button>
+
+    <div class="effects">
+      <button class="effect active" data-effect="neon">✨ Neon</button>
+      <button class="effect" data-effect="rainbow">🌈 Rainbow</button>
+      <button class="effect" data-effect="particle">💫 Particle</button>
+      <button class="effect" data-effect="fire">🔥 Fire</button>
+      <button class="effect" data-effect="line">─ Line</button>
+    </div>
+
+    <div class="controls">
+      <button id="clearBtn" class="control-btn">↻</button>
+      <button id="recordBtn" class="control-btn record">
+        <div class="record-inner"></div>
+      </button>
+      <button id="flipBtn" class="control-btn">↔</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- MediaPipe SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+<!-- Custom Script -->
+<script src="script.js"></script>
+
+</body>
+</html>
